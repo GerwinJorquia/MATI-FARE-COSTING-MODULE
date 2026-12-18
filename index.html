@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mati Fare Management System - a local passenger fare and transaction tracker for Mati City, Davao Oriental.">
+  <title>Mati Fare Management System</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/controller.js"></script>
+</head>
+<body>
+  <aside id="browser-mode-banner" class="browser-mode-banner" role="note" hidden>
+    <strong>Browser-only demo mode</strong>
+    <span>Accounts and records are saved only in this browser on this device. They are not shared or securely managed by a server. Use the local app for private or real records.</span>
+  </aside>
+  <section id="auth-panel" class="auth-panel" aria-labelledby="auth-heading" hidden>
+    <div class="auth-card">
+      <a class="brand" href="#" aria-label="Mati Fare Management System home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>
+          <strong>Mati Fare Management</strong>
+          <small>Passenger transaction tracker</small>
+        </span>
+      </a>
+      <p class="eyebrow">ACCOUNT ACCESS</p>
+      <h1 id="auth-heading">Sign in</h1>
+      <p class="welcome-copy" data-auth-intro>Sign in to manage Mati City fare transactions.</p>
+      <form class="auth-form" data-login-form novalidate>
+        <fieldset class="role-options">
+          <legend>Or sign in as</legend>
+          <label><input type="radio" name="role" value="Commuter" checked><span>Commuter</span></label>
+          <label><input type="radio" name="role" value="PUV Operator"><span>PUV Operator</span></label>
+          <label><input type="radio" name="role" value="Admin"><span>Admin</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" minlength="3" maxlength="32" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Sign in</button></div>
+      </form>
+      <form class="auth-form" data-register-form novalidate hidden>
+        <div class="field">
+          <label for="register-username">Create username</label>
+          <input id="register-username" name="username" minlength="3" maxlength="32" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="register-password">Create password (at least 8 characters)</label>
+          <input id="register-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <fieldset class="role-options registration-roles">
+          <legend>Register as</legend>
+          <label><input type="radio" name="role" value="Commuter" checked><span>Commuter</span></label>
+          <label><input type="radio" name="role" value="PUV Operator"><span>PUV Operator</span></label>
+        </fieldset>
+        <p class="registration-note" data-registration-note>Commuters can request a point-to-point fare after registration.</p>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Create account</button></div>
+      </form>
+      <form class="auth-form" data-setup-form novalidate hidden>
+        <div class="field">
+          <label for="setup-username">Create username</label>
+          <input id="setup-username" name="username" minlength="3" maxlength="32" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="setup-password">Create password (at least 8 characters)</label>
+          <input id="setup-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Create first account</button></div>
+      </form>
+      <p class="message" data-auth-message aria-live="polite"></p>
+      <p class="auth-switch" data-login-switch>Don't have an account? <button type="button" data-show-register>Register here</button></p>
+      <p class="auth-switch" data-register-switch hidden>Already have an account? <button type="button" data-show-login>Sign in</button></p>
+    </div>
+  </section>
+
+  <div id="app-shell" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mati Fare Management System home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>
+          <strong>Mati Fare Management</strong>
+          <small>Passenger transaction tracker</small>
+        </span>
+      </a>
+      <nav id="dashboard-navigation" class="dashboard-navigation" aria-label="Dashboard navigation" hidden>
+        <div class="dashboard-nav-links" data-dashboard-links="Commuter" hidden>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="commuter-request-panel" aria-controls="commuter-request-panel">Request a fare</button>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="commuter-trip-panel" aria-controls="commuter-trip-panel">Requests &amp; receipts</button>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="commuter-fare-panel" aria-controls="commuter-fare-panel">Fare transparency</button>
+        </div>
+        <div class="dashboard-nav-links" data-dashboard-links="PUV Operator" hidden>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="operator-requests-panel" aria-controls="operator-requests-panel">Trip requests</button>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="fare-calculator-panel" aria-controls="fare-calculator-panel">Fare calculator</button>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="transaction-panel" aria-controls="transaction-panel">Transactions</button>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="daily-summary-panel" aria-controls="daily-summary-panel">Daily summary</button>
+        </div>
+        <div class="dashboard-nav-links" data-dashboard-links="Admin" hidden>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="admin-panel" aria-controls="admin-panel">Operator approvals</button>
+          <button class="dashboard-nav-link" type="button" data-dashboard-section="admin-report-panel" aria-controls="admin-report-panel">Transaction report</button>
+        </div>
+      </nav>
+      <div class="topbar-actions">
+        <div class="location-pill">
+          <span class="location-dot" aria-hidden="true"></span>
+          <span>Mati City, Davao Oriental</span>
+        </div>
+        <span id="signed-in-user" class="signed-in-user"></span>
+        <button id="sign-out" class="btn btn-secondary btn-small" type="button">Sign out</button>
+      </div>
+    </header>
+
+  <main class="page-shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">LOCAL TRANSPORTATION TOOL</p>
+        <h1 id="welcome-heading">Fare and transaction overview</h1>
+      </div>
+      <div class="date-card">
+        <span class="date-label">SERVICE AREA</span>
+        <strong>Mati City</strong>
+        <span>Davao Oriental</span>
+      </div>
+    </section>
+    <div id="commuter-dashboard" hidden>
+      <section id="commuter-request-panel" class="panel commuter-request-panel" data-dashboard-section-panel aria-labelledby="commuter-request-heading" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">REQUEST A FARE</p><h2 id="commuter-request-heading">Where are you going?</h2></div>
+          <span class="panel-tag">Point to point</span>
+        </div>
+        <div class="panel-content">
+          <form id="commuter-request-form" class="form-grid trip-request-form" novalidate>
+            <div class="field">
+              <label for="commuter-origin">Point A — Origin</label>
+              <select id="commuter-origin" name="from" required></select>
+            </div>
+            <div class="field">
+              <label for="commuter-destination">Point B — Destination</label>
+              <select id="commuter-destination" name="to" required></select>
+            </div>
+            <div class="field full">
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Request fare calculation</button>
+                <button class="btn btn-secondary btn-small" type="button" data-refresh-commuter-requests>Refresh requests</button>
+              </div>
+              <p class="message" data-request-message aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="commuter-trip-panel" class="panel admin-panel" data-dashboard-section-panel aria-labelledby="commuter-trips-heading" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR TRIPS</p><h2 id="commuter-trips-heading">Requests and fare receipts</h2></div>
+          <span class="panel-tag">Private to your account</span>
+        </div>
+        <div id="commuter-trip-requests" class="panel-content"></div>
+      </section>
+
+      <section id="commuter-fare-panel" class="panel fare-schedule commuter-fare-schedule" data-dashboard-section-panel aria-labelledby="commuter-fare-schedule-heading" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">FARE TRANSPARENCY</p><h2 id="commuter-fare-schedule-heading">Transparent fare schedule</h2></div>
+          <span class="panel-tag">Mati City</span>
+        </div>
+        <div id="commuter-fare-schedule" class="panel-content"></div>
+      </section>
+    </div>
+
+    <div id="operator-dashboard" hidden>
+        <section id="operator-requests-panel" class="panel" data-dashboard-section-panel aria-labelledby="operator-requests-heading" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">COMMUTER TRIPS</p><h2 id="operator-requests-heading">Trip requests</h2></div>
+            <button class="btn btn-secondary btn-small" type="button" data-refresh-operator-requests>Refresh requests</button>
+          </div>
+          <div id="operator-trip-requests" class="panel-content"></div>
+        </section>
+        <section id="fare-calculator-panel" class="panel" data-dashboard-section-panel aria-labelledby="calculator-heading" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">POINT-TO-POINT PRICING</p><h2 id="calculator-heading">Route fare calculator</h2></div>
+            <span class="panel-tag">Calculate</span>
+          </div>
+          <div id="fare-calculator" class="panel-content"></div>
+          <section id="fare-notice" class="notice-card dashboard-section-companion" data-dashboard-section-companion="fare-calculator-panel">
+            <span class="notice-symbol">i</span>
+            <div>
+              <strong>Fare information</strong>
+              <p>The displayed tier table is an editable project fare guide, not a verified official government fare matrix. Confirm applicable rates before use.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="transaction-panel" class="panel" data-dashboard-section-panel aria-labelledby="transactions-heading" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">RECORDS</p><h2 id="transactions-heading">Passenger transactions</h2></div>
+            <span class="panel-tag">Local records</span>
+          </div>
+          <div id="transactions" class="panel-content"></div>
+        </section>
+        <section id="daily-summary-panel" class="panel" data-dashboard-section-panel aria-labelledby="summary-heading" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">AT A GLANCE</p><h2 id="summary-heading">Daily summary</h2></div>
+          </div>
+          <div id="daily-summary" class="panel-content"></div>
+        </section>
+    </div>
+
+    <section id="admin-panel" class="panel admin-panel" data-dashboard-section-panel aria-labelledby="admin-heading" hidden>
+      <div class="panel-heading">
+        <div><p class="eyebrow">ACCOUNT REVIEW</p><h2 id="admin-heading">PUV Operator registrations</h2></div>
+        <span class="panel-tag">Admin only</span>
+      </div>
+      <div id="pending-operators" class="panel-content"></div>
+    </section>
+
+    <section id="admin-report-panel" class="panel admin-panel" data-dashboard-section-panel aria-labelledby="admin-report-heading" hidden>
+      <div class="panel-heading">
+        <div><p class="eyebrow">READ-ONLY</p><h2 id="admin-report-heading">Transaction report</h2></div>
+        <span class="panel-tag">All accounts</span>
+      </div>
+      <div class="panel-content">
+        <section class="summary-grid" aria-label="All-account transaction summary">
+          <article class="summary-card">
+            <span class="summary-icon green">₱</span>
+            <div><p>Total collections</p><strong id="admin-total-collections">₱0.00</strong><small>Saved transactions</small></div>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon red">▤</span>
+            <div><p>Transactions</p><strong id="admin-total-transactions">0</strong><small>Recorded entries</small></div>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon dark">♙</span>
+            <div><p>Passengers</p><strong id="admin-total-passengers">0</strong><small>Total passenger count</small></div>
+          </article>
+        </section>
+        <section class="report-section" aria-labelledby="operator-report-heading">
+          <h3 id="operator-report-heading">PUV Operator transactions</h3>
+          <div id="operator-transactions"></div>
+        </section>
+        <section class="report-section" aria-labelledby="commuter-report-heading">
+          <h3 id="commuter-report-heading">Commuter transactions</h3>
+          <div id="commuter-transactions"></div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Mati Fare Management System</span>
+      <span>Service area: Mati City, Davao Oriental only</span>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>
