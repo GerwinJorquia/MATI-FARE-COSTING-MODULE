@@ -1,7 +1,7 @@
 import View from './View.js';
 
 class AdminView extends View {
-  _parentElement = document.querySelector('#pending-operators');
+  _parentElement =  document.querySelector('#pending-operators');
   _reportParent = document.querySelector('#admin-report-panel');
 
   _generateMarkup() {
