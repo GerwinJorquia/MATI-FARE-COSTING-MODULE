@@ -8,6 +8,7 @@ const ACCOUNT_ROLES = new Set(['Admin', 'Commuter', 'PUV Operator']);
 const PASSENGER_TYPES = new Set(['Regular', 'Student', 'Senior Citizen']);
 const PASSWORD_HASH_ITERATIONS = 120000;
 
+
 const createEmptyStore = function () {
   return {
     version: 1,
