@@ -99,3 +99,12 @@ $ npm test
 [coveralls-url]: https://coveralls.io/r/jshttp/vary
 [downloads-image]: https://img.shields.io/npm/dm/vary.svg
 [downloads-url]: https://npmjs.org/package/vary
+
+# ITPFE-1 Final Project
+UNCLE NI RENE- MATI FARE COSTING_MODULE
+
+## Group Members
+- Gerwin Jorquia (@GerwinJorquia)
+- Sandren Miguel (@MiguelSandren)
+- Sean Delos Reyes (@SeanCyreel)
+
